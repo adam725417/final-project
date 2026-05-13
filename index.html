@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>期末專題分組</title>
+  <style>
+    :root {
+      --bg: #f5f7fb;
+      --panel: #ffffff;
+      --ink: #1f2937;
+      --muted: #64748b;
+      --line: #e2e8f0;
+      --brand: #2563eb;
+      --brand-2: #7c3aed;
+      --soft: #eef4ff;
+      --green: #059669;
+      --amber: #d97706;
+      --shadow: 0 16px 40px rgba(15, 23, 42, .08);
+      --radius: 22px;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "Noto Sans TC", "Microsoft JhengHei", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: radial-gradient(circle at top left, #dbeafe 0, transparent 28%), radial-gradient(circle at top right, #ede9fe 0, transparent 30%), var(--bg);
+      color: var(--ink);
+    }
+    .hero {
+      padding: 34px 28px 22px;
+      max-width: 1280px;
+      margin: 0 auto;
+    }
+    .hero-card {
+      background: linear-gradient(135deg, rgba(37,99,235,.96), rgba(124,58,237,.95));
+      color: white;
+      border-radius: 30px;
+      padding: 30px;
+      box-shadow: var(--shadow);
+      position: relative;
+      overflow: hidden;
+    }
+    .hero-card::after {
+      content: "";
+      position: absolute;
+      width: 320px;
+      height: 320px;
+      border-radius: 50%;
+      background: rgba(255,255,255,.13);
+      right: -90px;
+      top: -120px;
+    }
+    .hero h1 { margin: 0 0 10px; font-size: clamp(28px, 4vw, 46px); letter-spacing: .02em; }
+    .hero p { margin: 0; max-width: 880px; line-height: 1.8; color: rgba(255,255,255,.88); }
+    .stats { display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: 14px; margin-top: 22px; position: relative; z-index: 1; }
+    .stat { background: rgba(255,255,255,.14); border: 1px solid rgba(255,255,255,.22); border-radius: 18px; padding: 14px 16px; backdrop-filter: blur(8px); }
+    .stat strong { display: block; font-size: 28px; margin-bottom: 3px; }
+    .stat span { color: rgba(255,255,255,.82); font-size: 14px; }
+    .app { max-width: 1280px; margin: 0 auto; padding: 0 28px 42px; }
+    .layout { display: grid; grid-template-columns: 310px minmax(0,1fr); gap: 22px; align-items: start; }
+    .sidebar { position: sticky; top: 18px; background: rgba(255,255,255,.76); border: 1px solid rgba(226,232,240,.82); border-radius: var(--radius); box-shadow: var(--shadow); padding: 14px; backdrop-filter: blur(10px); }
+    .search { width: 100%; border: 1px solid var(--line); border-radius: 16px; padding: 12px 14px; font-size: 15px; outline: none; margin-bottom: 12px; }
+    .search:focus { border-color: var(--brand); box-shadow: 0 0 0 4px rgba(37,99,235,.12); }
+    .tabs { display: flex; flex-direction: column; gap: 8px; max-height: calc(100vh - 150px); overflow: auto; padding-right: 4px; }
+    .tab { border: 1px solid var(--line); background: white; color: var(--ink); border-radius: 16px; padding: 12px; text-align: left; cursor: pointer; transition: .18s; }
+    .tab:hover { transform: translateY(-1px); box-shadow: 0 8px 18px rgba(15,23,42,.07); }
+    .tab.active { background: linear-gradient(135deg, var(--brand), var(--brand-2)); color: white; border-color: transparent; }
+    .tab-title { display: flex; align-items: center; justify-content: space-between; gap: 10px; font-weight: 800; margin-bottom: 4px; }
+    .tab small { display: block; line-height: 1.45; color: var(--muted); }
+    .tab.active small { color: rgba(255,255,255,.84); }
+    .main { min-width: 0; }
+    .group-panel { background: rgba(255,255,255,.84); border: 1px solid rgba(226,232,240,.84); border-radius: 28px; box-shadow: var(--shadow); overflow: hidden; }
+    .group-head { padding: 26px; border-bottom: 1px solid var(--line); background: linear-gradient(180deg, #ffffff, #f8fafc); }
+    .badge-row { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 14px; }
+    .badge { display: inline-flex; align-items: center; gap: 6px; border: 1px solid var(--line); background: #fff; padding: 7px 11px; border-radius: 999px; color: var(--muted); font-size: 13px; }
+    .badge strong { color: var(--ink); }
+    .group-head h2 { margin: 0; font-size: clamp(23px, 3vw, 34px); }
+    .group-head p { margin: 12px 0 0; color: var(--muted); line-height: 1.75; }
+    .content-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; padding: 22px; }
+    .section { background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); padding: 20px; }
+    .section.full { grid-column: 1 / -1; }
+    .section h3 { margin: 0 0 14px; font-size: 20px; display: flex; align-items: center; gap: 10px; }
+    .icon { width: 34px; height: 34px; display: inline-grid; place-items: center; border-radius: 12px; background: var(--soft); color: var(--brand); }
+    .section ul { margin: 0; padding-left: 20px; }
+    .section li { margin: 10px 0; line-height: 1.75; }
+    .tech-list li::marker { color: var(--brand); }
+    .direction-list li::marker { color: var(--green); }
+    .table-wrap { overflow-x: auto; border-radius: 16px; border: 1px solid var(--line); }
+    table { width: 100%; border-collapse: collapse; min-width: 920px; background: white; }
+    th, td { padding: 12px 12px; border-bottom: 1px solid var(--line); vertical-align: top; text-align: left; }
+    th { background: #f8fafc; color: #475569; font-size: 13px; white-space: nowrap; }
+    td { font-size: 14px; line-height: 1.55; }
+    tr:last-child td { border-bottom: 0; }
+    .pill { display: inline-flex; border-radius: 999px; padding: 4px 9px; font-size: 12px; white-space: nowrap; background: #ecfeff; color: #0e7490; font-weight: 700; }
+    .pill.added { background: #fff7ed; color: #c2410c; }
+    .role { color: var(--green); font-weight: 800; }
+    .topic { color: #334155; }
+    .empty { padding: 30px; text-align: center; color: var(--muted); }
+    .footer-note { margin-top: 16px; color: var(--muted); font-size: 13px; line-height: 1.7; }
+    @media (max-width: 980px) {
+      .stats { grid-template-columns: repeat(2, minmax(0,1fr)); }
+      .layout { grid-template-columns: 1fr; }
+      .sidebar { position: relative; top: 0; }
+      .tabs { max-height: none; display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); }
+      .content-grid { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 640px) {
+      .hero, .app { padding-left: 14px; padding-right: 14px; }
+      .hero-card { padding: 22px; }
+      .stats, .tabs { grid-template-columns: 1fr; }
+      .content-grid { padding: 14px; }
+      .group-head { padding: 20px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="hero">
+    <div class="hero-card">
+      <h1>期末專題分組｜1–13 組分組總覽</h1>
+      <div class="stats">
+        <div class="stat"><strong>13</strong><span>最終組別</span></div>
+        <div class="stat"><strong>78</strong><span>學生總數</span></div>
+        <div class="stat"><strong>6</strong><span>每組人數</span></div>
+      </div>
+    </div>
+  </header>
+
+  <main class="app">
+    <div class="layout">
+      <aside class="sidebar">
+        <input id="search" class="search" placeholder="搜尋組別、主題或同學姓名…" />
+        <div id="tabs" class="tabs"></div>
+        <div class="footer-note">提示：可用左側搜尋快速找到同學姓名或主題關鍵字。</div>
+      </aside>
+      <section class="main">
+        <div id="panel" class="group-panel"></div>
+      </section>
+    </div>
+  </main>
+
+  <script>
+    const groups = [{"group": 1, "title": "AI平台／MCP／工具路由與研究輔助", "source": "1.txt", "originalCount": 5, "addedCount": 1, "members": [{"id": "111550132", "name": "張家睿", "dept": "資工系", "topic": "AI 多模型路由與 MCP 工具整合系統", "source": "1.txt", "status": "10檔案原組", "role": "", "note": "檔案1原始名單"}, {"id": "111550049", "name": "林德倫", "dept": "資工系", "topic": "多模型路由與 MCP 工具整合", "source": "1.txt", "status": "10檔案原組", "role": "", "note": "檔案1原始名單"}, {"id": "111704035", "name": "蕭佳蘋", "dept": "工管系", "topic": "多模型路由與 MCP 智能對話系統", "source": "1.txt", "status": "10檔案原組", "role": "", "note": "檔案1原始名單"}, {"id": "111550159", "name": "司徒立中", "dept": "資工系", "topic": "智慧型多模型路由與工具調用 AI 系統", "source": "1.txt", "status": "10檔案原組", "role": "", "note": "檔案1原始名單"}, {"id": "314706017", "name": "鄔仁迪", "dept": "資管碩", "topic": "PaperHub 論文知識庫與研究輔助", "source": "1.txt", "status": "10檔案原組", "role": "", "note": "檔案寫「仁迪」，依學號標準化為「鄔仁迪」"}, {"id": "314706038", "name": "陳昱仁", "dept": "資管碩", "topic": "自然語言 SQL 與對話式報表", "source": "依建議分組補入", "status": "後補", "role": "", "note": "補入原第1組AI平台/NL2SQL主題，補足檔案1未滿6人"}], "direction": ["建立一個「多模型與工具路由 AI 平台」：讓使用者提出任務後，系統自動判斷該呼叫哪個模型、哪個工具或哪個資料庫。", "可把論文查詢、NL2SQL、報表生成與 MCP 工具串接整合成同一個 Demo，呈現「Agent 如何選工具」。", "期末展示重點放在：問題分類、工具選擇邏輯、模型回答品質比較，以及工具呼叫紀錄可追溯。"], "implementation": ["前端：Streamlit 或 React 做任務輸入、工具呼叫歷程與結果顯示。", "後端：FastAPI + LangGraph / Google ADK，設計 Router Agent、Research Agent、SQL Agent、Report Agent。", "資料層：SQLite / DuckDB 建立示範資料表；論文資料可用 arXiv API 或預先整理的 PDF/Markdown。", "MCP：可示範 filesystem、SQLite、web search、calendar 或自建 MCP Server，重點是工具描述與安全邊界。", "評估：比較不同任務是否選對工具、回答是否引用來源、SQL 是否可執行。"]}, {"group": 2, "title": "AI產品上線／永續治理／智慧客服跨域組", "source": "2.txt", "originalCount": 6, "addedCount": 0, "members": [{"id": "111704043", "name": "張芮語", "dept": "工管系", "topic": "智慧廚房食材分析與食譜生成", "source": "2.txt", "status": "10檔案原組", "role": "", "note": "以10檔案自組名單為基準"}, {"id": "111704016", "name": "高士傑", "dept": "工管系", "topic": "AI SaaS 上線預審與風險治理", "source": "2.txt", "status": "10檔案原組", "role": "", "note": "以10檔案自組名單為基準"}, {"id": "111704051", "name": "楊志羽", "dept": "工管系", "topic": "AI SaaS Product Launch Readiness Multi-Agent", "source": "2.txt", "status": "10檔案原組", "role": "", "note": "以10檔案自組名單為基準"}, {"id": "111704037", "name": "塗蕙婕", "dept": "工管系", "topic": "EcoSync 智慧製造節能排程", "source": "2.txt", "status": "10檔案原組", "role": "", "note": "以10檔案自組名單為基準"}, {"id": "111704027", "name": "謝昀芷", "dept": "工管系", "topic": "AI Agent 碳盤查與治理", "source": "2.txt", "status": "10檔案原組", "role": "", "note": "以10檔案自組名單為基準"}, {"id": "111704011", "name": "鄭弘煒", "dept": "工管系", "topic": "隱形眼鏡訂購 ERP 智慧客服", "source": "2.txt", "status": "10檔案原組", "role": "", "note": "以10檔案自組名單為基準"}], "direction": ["建立「AI 專案上線與永續治理助理」：涵蓋產品上線審查、碳盤查、智慧客服與 ERP 訂購服務。", "雖然題目跨域，但可統一成「企業 AI 服務上線前的風險檢查與營運支援平台」。", "期末展示可以用一個企業案例：使用者輸入產品或服務情境，AI 產生上線檢查表、風險提醒、客服回覆與永續指標摘要。"], "implementation": ["前端：表單式流程，分成需求輸入、風險檢查、客服模擬、永續摘要四區。", "後端：多 Agent 流程，包含 Product Review Agent、ESG Agent、Customer Support Agent、ERP Query Agent。", "知識庫：放入產品上線 SOP、碳盤查範例、客服 FAQ、訂購規則。", "技術：RAG + Prompt Template + 工具函式；客服部分可做意圖分類與 FAQ 檢索。", "評估：用「缺漏項目偵測率、客服回答正確率、風險提醒完整性」做展示。"]}, {"group": 3, "title": "競技／娛樂推薦／規則判讀", "source": "3.txt", "originalCount": 2, "addedCount": 4, "members": [{"id": "110481015", "name": "胡立宣", "dept": "管科系", "topic": "乙組女生桌球戰力雲端資料庫與團體賽決策", "source": "3.txt", "status": "10檔案原組", "role": "", "note": "以10檔案自組名單為基準"}, {"id": "112705010", "name": "許綺文", "dept": "資財系", "topic": "全方位桌球賽事智慧指揮", "source": "3.txt", "status": "10檔案原組", "role": "", "note": "以10檔案自組名單為基準"}, {"id": "113704021", "name": "許逢壬", "dept": "工管系", "topic": "TCG 實體卡牌遊戲判例隨身裁判", "source": "依建議分組補入", "status": "後補", "role": "", "note": "補入競技/娛樂/規則判讀主題"}, {"id": "113704039", "name": "黃再年", "dept": "工管系", "topic": "遊戲攻略與個人化推薦", "source": "依建議分組補入", "status": "後補", "role": "", "note": "補入競技/娛樂/遊戲攻略主題"}, {"id": "112700057", "name": "楊淩翔", "dept": "管科系", "topic": "Spotify 特徵指標智慧音樂推薦", "source": "依建議分組補入", "status": "後補", "role": "", "note": "補入娛樂推薦主題"}, {"id": "112704044", "name": "劉皓昀", "dept": "工管系", "topic": "個人化即時旅遊推薦", "source": "依建議分組補入", "status": "後補", "role": "", "note": "補入個人化推薦/行程推薦，相近於推薦系統展示"}], "direction": ["建立「競技與娛樂推薦決策系統」：整合桌球戰力分析、卡牌規則判讀、遊戲攻略、音樂與旅遊推薦。", "共同核心是「依照使用者情境與偏好，產生可解釋的推薦或規則判斷」。", "期末可做成一個推薦系統展示平台，讓使用者選擇情境：賽事排陣、卡牌判例、遊戲攻略、音樂推薦、旅遊推薦。"], "implementation": ["前端：多情境選單 + 推薦結果卡片 + 推薦理由。", "後端：RAG 用於規則/攻略檢索；推薦部分可用內容特徵比對、簡單加權分數或 embedding 相似度。", "資料：桌球選手資料、卡牌規則、遊戲攻略、Spotify/旅遊範例資料。", "可加分：把「推薦理由」結構化，分成偏好符合、限制符合、風險提醒。", "評估：人工建立測試案例，檢查推薦是否符合條件與規則判斷是否正確。"]}, {"group": 4, "title": "生產排程／庫存／供應鏈決策", "source": "4.txt", "originalCount": 4, "addedCount": 2, "members": [{"id": "111700030", "name": "黃而賢", "dept": "管科系", "topic": "製造業訂單優先順序與庫存分配", "source": "4.txt", "status": "10檔案原組", "role": "", "note": "以10檔案自組名單為基準"}, {"id": "112700011", "name": "陳翊嘉", "dept": "管科系", "topic": "排程與庫存智慧決策支援", "source": "4.txt", "status": "10檔案原組", "role": "", "note": "以10檔案自組名單為基準"}, {"id": "112700022", "name": "蘇韋諭", "dept": "管科系", "topic": "智慧生產排程與動態決策輔助", "source": "4.txt", "status": "10檔案原組", "role": "", "note": "以10檔案自組名單為基準"}, {"id": "112700025", "name": "陳虹君", "dept": "管科系", "topic": "智動化生產排程與動態庫存決策", "source": "4.txt", "status": "10檔案原組", "role": "", "note": "以10檔案自組名單為基準"}, {"id": "112704043", "name": "王顗銘", "dept": "工管系", "topic": "SchEduBot 生產排程交期說明", "source": "依建議分組補入", "status": "後補", "role": "", "note": "補入原第6組生產排程/交期說明主題"}, {"id": "313708024", "name": "吳沛馨", "dept": "科管所", "topic": "企業供應鏈異常預警與應變", "source": "依建議分組補入", "status": "後補", "role": "", "note": "補入供應鏈異常預警主題"}], "direction": ["建立「生產排程與供應鏈決策助理」：協助企業判斷訂單優先順序、庫存分配、交期說明與供應鏈異常應變。", "此組主題非常適合做成企業級 Demo，呈現 AI 如何把訂單、庫存、產能與異常事件整合成建議。", "期末展示可設計一個情境：突然插單、庫存不足、交期延誤，系統自動產生排程建議與對客戶的交期說明。"], "implementation": ["前端：訂單清單、庫存狀態、產能表、AI 建議區。", "後端：規則引擎 + LLM 解釋；先用 Python 計算優先分數，再讓 LLM 產生決策說明。", "資料庫：SQLite 建立 orders、inventory、capacity、supplier_risk 等表。", "Agent：Scheduler Agent、Inventory Agent、Risk Agent、Communication Agent。", "評估：比較 AI 建議與人工規則是否一致；展示交期說明是否清楚可被業務使用。"]}, {"group": 5, "title": "零售餐飲／營運調度／教務行政", "source": "5.txt", "originalCount": 5, "addedCount": 1, "members": [{"id": "314704008", "name": "徐立恩", "dept": "工管碩", "topic": "智慧派車訂單管理與自動回覆", "source": "5.txt", "status": "10檔案原組", "role": "", "note": "以10檔案自組名單為基準"}, {"id": "314704006", "name": "陳雨虹", "dept": "工管碩", "topic": "超商智慧陳列優化", "source": "5.txt", "status": "10檔案原組", "role": "", "note": "以10檔案自組名單為基準"}, {"id": "313704066", "name": "蘇登和", "dept": "工管碩", "topic": "超市營運語意分析與決策自動化", "source": "5.txt", "status": "10檔案原組", "role": "", "note": "以10檔案自組名單為基準"}, {"id": "313704010", "name": "張尹萱", "dept": "工管碩", "topic": "零售檔期動態庫存補貨 AI 代理人", "source": "5.txt", "status": "10檔案原組", "role": "", "note": "以10檔案自組名單為基準"}, {"id": "313704068", "name": "葉人魁", "dept": "工管碩", "topic": "數理補習班教務與行政管理", "source": "5.txt", "status": "10檔案原組", "role": "", "note": "以10檔案自組名單為基準"}, {"id": "314704046", "name": "林志遠", "dept": "工管碩", "topic": "智慧餐廳 AI 助手與整合管理", "source": "依建議分組補入", "status": "後補", "role": "", "note": "補入零售餐飲營運主題，與檔案5零售/餐飲成員相近"}], "direction": ["建立「零售餐飲與教務營運調度助理」：整合超商陳列、超市補貨、餐廳營運、派車訂單與補習班行政。", "共同核心是「現場營運資源有限，AI 協助安排、補貨、回覆與調度」。", "期末可用一個多場景營運平台展示：店長/行政人員輸入每日狀況，系統給出排班、補貨、派車或行政處理建議。"], "implementation": ["前端：營運儀表板，包含今日需求、庫存/人力/訂單狀態、AI 建議。", "後端：需求分類 + 規則計算 + LLM 生成建議。", "資料：商品銷售紀錄、庫存、訂單、學生課程或派車任務範例。", "可使用：Streamlit + SQLite + pandas 計算營運指標，再用 Groq/OpenAI 產生說明。", "評估：檢查建議是否符合庫存、安全庫存、人力限制與回覆格式。"]}, {"group": 6, "title": "個人／商務決策助理：面試、記憶、旅遊與市場情報", "source": "6.txt", "originalCount": 3, "addedCount": 3, "members": [{"id": "314704029", "name": "李維璘", "dept": "工管碩", "topic": "面試訓練系統", "source": "6.txt", "status": "10檔案原組", "role": "", "note": "以10檔案自組名單為基準"}, {"id": "314704049", "name": "簡琇茹", "dept": "工管碩", "topic": "不確定性旅遊規劃 AI Agent", "source": "6.txt", "status": "10檔案原組", "role": "", "note": "以10檔案自組名單為基準"}, {"id": "314704054", "name": "劉冠霆", "dept": "工管碩", "topic": "InsightPilot 專案記憶與人格化工作助理", "source": "6.txt", "status": "10檔案原組", "role": "", "note": "以10檔案自組名單為基準"}, {"id": "413704004", "name": "陳建倫", "dept": "工管博", "topic": "AI 航班訂票風險評估與旅行代理", "source": "依建議分組補入", "status": "後補", "role": "", "note": "補入旅行代理/航班風險，與簡琇茹旅遊規劃相近"}, {"id": "314700019", "name": "黃元辰", "dept": "管科碩", "topic": "OTA 競品動態定價與市場情報", "source": "依建議分組補入", "status": "後補", "role": "", "note": "補入OTA市場情報，支援商務決策助理情境"}, {"id": "113350015", "name": "黃章瑞", "dept": "生技系", "topic": "AI 行程解析與 Google 日曆整合", "source": "依建議分組補入", "status": "後補", "role": "", "note": "補入行程解析與Google日曆整合，支援個人/行程助理情境"}], "direction": ["建立「個人與商務決策助理」：整合面試訓練、旅遊規劃、專案記憶、市場情報與日曆行程。", "共同核心是「使用者目標不明確或資訊分散時，AI 主動整理、提醒並產生下一步建議」。", "期末展示可設計成個人工作助理：輸入面試、旅遊或商務任務後，系統建立計畫、風險提醒與行程/記憶摘要。"], "implementation": ["前端：聊天式介面 + 任務看板 + 行程表。", "後端：Profile Memory、Planner Agent、Risk Agent、Calendar Tool。", "資料：履歷/面試題庫、旅遊限制、航班風險、OTA 價格範例、Google Calendar 模擬資料。", "技術：RAG + function calling；行程可輸出 iCal 或 Google Calendar 格式。", "評估：用任務完成度、限制符合率、提醒是否具體來檢查成效。"]}, {"group": 7, "title": "學術研究／論文助理／研究計畫推薦", "source": "7.txt", "originalCount": 4, "addedCount": 2, "members": [{"id": "413704001", "name": "張明瀚", "dept": "工管博", "topic": "Academic Research Copilot", "source": "7.txt", "status": "10檔案原組", "role": "", "note": "以10檔案自組名單為基準"}, {"id": "413704005", "name": "邱昱翔", "dept": "工管博", "topic": "國科會計畫評審委員 AI 推薦", "source": "7.txt", "status": "10檔案原組", "role": "", "note": "以10檔案自組名單為基準"}, {"id": "314704002", "name": "吳宜臻", "dept": "工管碩", "topic": "LLM + RAG 金融投資助理", "source": "7.txt", "status": "10檔案原組", "role": "", "note": "注意：另有同名同學111610053，請以學號區分"}, {"id": "314704004", "name": "林楷翔", "dept": "工管碩", "topic": "PaperNavigator AI 論文方向探索", "source": "7.txt", "status": "10檔案原組", "role": "", "note": "以10檔案自組名單為基準"}, {"id": "113704062", "name": "王建皓", "dept": "工管系", "topic": "arXiv 文獻自動化篩選與深度解析", "source": "依建議分組補入", "status": "後補", "role": "", "note": "補入學術文獻篩選主題"}, {"id": "314657023", "name": "孫柏瑞", "dept": "統計碩", "topic": "arXiv 論文 LINE 推播與摘要", "source": "依建議分組補入", "status": "後補", "role": "", "note": "補入論文推播與摘要主題"}], "direction": ["建立「學術研究與論文助理」：協助找論文、摘要、研究方向探索、國科會計畫委員推薦與論文品質診斷。", "共同核心是「研究問題進來，AI 協助找資料、整理脈絡、提出研究缺口與評審/口試建議」。", "期末展示可讓使用者輸入研究題目，系統產生文獻地圖、關鍵論文摘要、可能研究問題與推薦審查專家。"], "implementation": ["前端：研究題目輸入、文獻清單、摘要卡片、研究缺口、推薦委員。", "後端：arXiv / Semantic Scholar API 或預先整理文獻資料 + RAG。", "Agent：Search Agent、Summarizer Agent、Gap Analysis Agent、Reviewer Matching Agent。", "可加分：顯示引用來源、相似度、年份與關鍵詞。", "評估：檢查摘要是否忠實、推薦是否符合領域、研究缺口是否合理。"]}, {"group": 8, "title": "教育學習／課程助教／RAG問答", "source": "8.txt", "originalCount": 4, "addedCount": 2, "members": [{"id": "111704012", "name": "趙子傑", "dept": "工管系", "topic": "SmartStudy AI 智慧課程學習助理", "source": "8.txt", "status": "10檔案原組", "role": "", "note": "以10檔案自組名單為基準"}, {"id": "111704028", "name": "夏銜呈", "dept": "工管系", "topic": "智慧課程助教系統", "source": "8.txt", "status": "10檔案原組", "role": "", "note": "以10檔案自組名單為基準"}, {"id": "111704038", "name": "賴睿薰", "dept": "工管系", "topic": "AI 課程專屬複習與解惑小幫手", "source": "8.txt", "status": "10檔案原組", "role": "", "note": "以10檔案自組名單為基準"}, {"id": "111704045", "name": "黃佳雄", "dept": "工管系", "topic": "SmartStudy AI 個人化課程學習助理", "source": "8.txt", "status": "10檔案原組", "role": "", "note": "以10檔案自組名單為基準"}, {"id": "113950030", "name": "卓偉志", "dept": "百川", "topic": "生成式 AI 教育課程助教", "source": "依建議分組補入", "status": "後補", "role": "", "note": "補入生成式AI教育課程助教主題"}, {"id": "111704031", "name": "宋昊恩", "dept": "工管系", "topic": "RAG 智能文件問答系統", "source": "依建議分組補入", "status": "後補", "role": "", "note": "補入RAG文件問答，可支援課程教材問答"}], "direction": ["建立「教育學習與課程助教 RAG 系統」：協助學生複習、解惑、產生練習題與文件問答。", "共同核心是「把課程教材變成可問答、可複習、可追蹤學習狀態的 AI 助教」。", "期末展示可上傳一份教材，系統自動切 chunk、建立索引，學生提問後回答並產生延伸練習題。"], "implementation": ["前端：教材上傳、學生提問、回答來源、練習題產生。", "後端：RAG pipeline，包含 chunking、embedding、vector search、rerank、答案生成。", "資料庫：FAISS / Chroma / SQLite 儲存教材片段與問答紀錄。", "可加分：加入難度分級、學習歷程、答錯題目回饋。", "評估：用固定題目測試 context precision、faithfulness 與學生可理解性。"]}, {"group": 9, "title": "個人財務／投資資訊／金融文件", "source": "9.txt", "originalCount": 3, "addedCount": 3, "members": [{"id": "112704002", "name": "朱冠勳", "dept": "工管系", "topic": "個人化 AI 財務預警", "source": "9.txt", "status": "10檔案原組", "role": "", "note": "以10檔案自組名單為基準"}, {"id": "112704015", "name": "郭昱鋐", "dept": "工管系", "topic": "MOUSE 個人財務決策輔助", "source": "9.txt", "status": "10檔案原組", "role": "", "note": "以10檔案自組名單為基準"}, {"id": "112704050", "name": "李瑋晨", "dept": "工管系", "topic": "個人財務管理與預警", "source": "9.txt", "status": "10檔案原組", "role": "", "note": "以10檔案自組名單為基準"}, {"id": "113704024", "name": "林韋安", "dept": "工管系", "topic": "AI 記帳與財務規劃", "source": "依建議分組補入", "status": "後補", "role": "", "note": "補入AI記帳與財務規劃主題"}, {"id": "112704032", "name": "李仕祈", "dept": "工管系", "topic": "股票資訊彙整助理", "source": "依建議分組補入", "status": "後補", "role": "", "note": "補入股票資訊彙整主題"}, {"id": "313461003", "name": "陳雅妮", "dept": "傳播碩", "topic": "金融／法遵文件自動提取與檢索", "source": "依建議分組補入", "status": "後補", "role": "", "note": "補入金融/法遵文件自動提取，支援金融文件治理情境"}], "direction": ["建立「個人財務與金融文件助理」：整合記帳、財務預警、股票資訊整理、金融/法遵文件檢索。", "共同核心是「從交易紀錄、投資資訊與金融文件中整理出風險與決策提醒」。", "期末展示可用一個個人財務儀表板：匯入收支資料後產生預警，並可查詢股票或金融文件重點。"], "implementation": ["前端：收支表、財務風險燈號、股票摘要、文件問答。", "後端：規則預警 + RAG 文件檢索 + LLM 摘要。", "資料：模擬記帳 CSV、股票新聞摘要、金融法遵文件或產品說明書。", "技術：SQLite + 向量資料庫；可加入 yfinance 或手動資料避免即時 API 依賴。", "評估：檢查預警規則是否正確、文件回答是否有根據、建議是否避免過度投資承諾。"]}, {"group": 10, "title": "專業診斷／面試教練／產線專家決策", "source": "10.txt", "originalCount": 4, "addedCount": 2, "members": [{"id": "314704026", "name": "呂昱蓁", "dept": "工管碩", "topic": "泰國娛樂內容整合助理", "source": "10.txt", "status": "10檔案原組", "role": "", "note": "以10檔案自組名單為基準"}, {"id": "314704052", "name": "廖奕勳", "dept": "工管碩", "topic": "研究生論文品質診斷與口試模擬", "source": "10.txt", "status": "10檔案原組", "role": "", "note": "以10檔案自組名單為基準"}, {"id": "314704053", "name": "陳宇棋", "dept": "工管碩", "topic": "碩士生求職面試與學術成果轉譯", "source": "10.txt", "status": "10檔案原組", "role": "", "note": "以10檔案自組名單為基準"}, {"id": "314704059", "name": "許詠翔", "dept": "工管碩", "topic": "RAG + ML 智慧產線專家決策", "source": "10.txt", "status": "10檔案原組", "role": "", "note": "以10檔案自組名單為基準"}, {"id": "111704050", "name": "林珮瑜", "dept": "工管系", "topic": "AI 面試模擬平台", "source": "依建議分組補入", "status": "後補", "role": "", "note": "補入面試模擬主題，與廖奕勳/陳宇棋回饋教練情境相近"}, {"id": "314704022", "name": "黃瀞萱", "dept": "工管碩", "topic": "製造業預測性維護智慧問答", "source": "依建議分組補入", "status": "後補", "role": "", "note": "補入預測性維護問答，與許詠翔產線專家決策相近"}], "direction": ["建立「專業診斷與教練型 AI 系統」：包含論文診斷、口試模擬、求職面試、產線專家決策與娛樂內容助理。", "共同核心是「AI 扮演評審或專家，對使用者輸入進行診斷、提問、回饋與改善建議」。", "期末展示可設計三種模式：論文口試教練、求職面試教練、產線異常診斷專家。"], "implementation": ["前端：選擇教練角色、上傳/輸入內容、模擬問答、回饋報告。", "後端：Role-based Agent + Rubric 評分規準 + RAG 專業知識庫。", "資料：論文評分規準、面試題庫、產線異常案例、娛樂內容資料。", "可加分：每次回答後追問，並輸出分數、優點、待改善事項。", "評估：用固定 rubrics 檢查回饋是否具體、是否能指出可改進行動。"]}, {"group": 11, "title": "製造設備異常／SOP／維修知識庫", "source": "新開組", "originalCount": 0, "addedCount": 6, "members": [{"id": "111610053", "name": "吳宜臻", "dept": "半導體系", "topic": "半導體設備故障診斷 AI Agent", "source": "新開組", "status": "後補", "role": "", "note": "新開設備異常組：半導體設備故障診斷"}, {"id": "111701012", "name": "陳駿愷", "dept": "運管系", "topic": "工廠設備錯誤診斷與 SOP 檢索 AI 助理", "source": "新開組", "status": "後補", "role": "", "note": "新開設備異常組：工廠設備錯誤診斷與SOP檢索"}, {"id": "111701073", "name": "張尹丞", "dept": "運管系", "topic": "半導體維修知識／GraphRAG／MCP 備件聯動", "source": "新開組", "status": "後補", "role": "", "note": "新開設備異常組：半導體維修知識與備件聯動"}, {"id": "314700022", "name": "蘇翊涵", "dept": "管科碩", "topic": "智慧製造異常通報與跨部門協作", "source": "新開組", "status": "後補", "role": "", "note": "新開設備異常組：智慧製造異常通報與跨部門協作"}, {"id": "313657020", "name": "林育瑋", "dept": "統計碩", "topic": "企業內部知識庫 RAG 與文件治理", "source": "新開組", "status": "後補", "role": "", "note": "新開設備異常組：企業知識庫/RAG文件治理，可支援維修知識治理"}, {"id": "314605004", "name": "陳昌駿", "dept": "機器人碩士", "topic": "企業智慧問答系統：RAG + API + 規則", "source": "新開組", "status": "後補", "role": "", "note": "新開設備異常組：RAG+API+規則企業智慧問答，可支援SOP工具化"}], "direction": ["建立「製造設備異常、SOP 與維修知識庫」：聚焦半導體/工廠設備故障診斷、SOP 檢索、備件聯動與異常通報。", "此組主題聚焦度高，適合做成企業落地型 Demo。", "期末展示可設計一個情境：設備出現錯誤碼，AI 找出可能原因、SOP、備件需求與通報對象。"], "implementation": ["前端：錯誤碼輸入、設備選擇、SOP 步驟、備件清單、通報訊息。", "後端：RAG + GraphRAG；節點可包含設備、錯誤碼、原因、SOP、備件、責任單位。", "資料庫：Neo4j 或簡化版 NetworkX/JSON graph；SOP 用 Markdown/PDF chunk。", "Agent：Diagnosis Agent、SOP Agent、Parts Agent、Notification Agent。", "評估：檢查錯誤碼命中率、SOP 是否正確、通報內容是否完整。"]}, {"group": 12, "title": "醫療環境／企業知識庫／專業風險與客服", "source": "新開組", "originalCount": 0, "addedCount": 6, "members": [{"id": "114481030", "name": "陳宏威", "dept": "人社系", "topic": "醫院檢驗部門內網與 AI 預測工作流", "source": "新開組", "status": "後補", "role": "", "note": "新開專業風險組：醫院檢驗部門AI工作流"}, {"id": "312704036", "name": "林懌岑", "dept": "工管碩", "topic": "餐藥防護網：食物藥物交互作用", "source": "新開組", "status": "後補", "role": "", "note": "新開專業風險組：食物藥物交互作用"}, {"id": "314612506", "name": "鍾弘浩", "dept": "土木碩", "topic": "AI 護理評估輔助系統", "source": "新開組", "status": "後補", "role": "", "note": "新開專業風險組：AI護理評估"}, {"id": "313615017", "name": "李求鎮", "dept": "環工碩", "topic": "環境工程專業問答系統", "source": "新開組", "status": "後補", "role": "", "note": "新開專業風險組：環境工程專業問答"}, {"id": "314704041", "name": "洪意婷", "dept": "工管碩", "topic": "企業內部知識問答系統", "source": "新開組", "status": "後補", "role": "", "note": "新開專業風險組：企業內部知識問答"}, {"id": "313593012", "name": "建國", "dept": "國際半導體人才", "topic": "E-commerce AI Customer Support Chatbot", "source": "新開組", "status": "後補", "role": "", "note": "新開專業風險組：電商客服，補足客服/知識庫展示情境"}], "direction": ["建立「醫療環境、企業知識庫與專業風險客服」：涵蓋醫院檢驗、護理評估、食物藥物交互作用、環境工程、企業問答與電商客服。", "共同核心是「高風險專業情境中，AI 必須有根據地回答，並明確提醒限制」。", "期末展示可設計專業知識問答平台：不同領域選單、來源引用、風險警語與人工確認流程。"], "implementation": ["前端：領域切換、問題輸入、來源引用、風險等級、人工確認狀態。", "後端：RAG + 安全規則 + 回答模板；醫療/藥物類必須加上非診斷聲明與人工覆核。", "資料：醫療流程文件、護理評估表、食藥交互作用範例、環工 FAQ、企業客服文件。", "技術：向量檢索 + rerank + guardrails；可加入分類器判斷是否屬於高風險問題。", "評估：重點放在引用正確性、拒答/提醒是否適當、客服回答一致性。"]}, {"group": 13, "title": "現場任務／共享單車／機器人與派工", "source": "新開組", "originalCount": 0, "addedCount": 6, "members": [{"id": "112704026", "name": "廖俊詠", "dept": "工管系", "topic": "智慧漁業漁獲建議與產銷輔助", "source": "新開組", "status": "後補", "role": "", "note": "新開現場任務組：智慧漁業產銷輔助"}, {"id": "314512029", "name": "曾元昱", "dept": "電控碩", "topic": "LLM 虛擬人形機器人編程與控制", "source": "新開組", "status": "後補", "role": "", "note": "新開現場任務組：虛擬人形機器人編程與控制"}, {"id": "314700006", "name": "賴怡蓉", "dept": "管科碩", "topic": "智慧工作流程與任務管理", "source": "新開組", "status": "後補", "role": "", "note": "新開現場任務組：智慧工作流程與任務管理"}, {"id": "314704014", "name": "陳宜姍", "dept": "工管碩", "topic": "共享單車維修通報與派工調度", "source": "新開組", "status": "後補", "role": "", "note": "新開現場任務組：共享單車維修派工"}, {"id": "314704023", "name": "張玫淇", "dept": "工管碩", "topic": "共享單車維修服務管理", "source": "新開組", "status": "後補", "role": "", "note": "新開現場任務組：共享單車維修服務管理"}, {"id": "314704032", "name": "徐秉渝", "dept": "工管碩", "topic": "共享自行車維修服務管理", "source": "新開組", "status": "後補", "role": "", "note": "新開現場任務組：共享自行車維修服務管理"}], "direction": ["建立「現場任務、共享單車、機器人與派工調度系統」：整合漁業產銷、機器人控制、工作流程、共享單車維修與派工。", "共同核心是「現場事件發生後，AI 協助分類、派工、追蹤與回報」。", "期末展示可做成任務調度看板：使用者通報問題，系統判斷任務類型、優先序、派工對象與處理建議。"], "implementation": ["前端：任務通報、地圖/位置欄位、派工看板、處理紀錄。", "後端：任務分類 + 優先序規則 + LLM 產生派工說明。", "資料：共享單車維修案例、工作流程清單、機器人控制指令範例、漁業產銷資料。", "可加分：加入狀態流轉，例如待派工、處理中、待驗收、已完成。", "評估：檢查任務分類準確率、派工建議是否符合限制、處理紀錄是否可追蹤。"]}];
+    let activeGroup = 1;
+    const tabsEl = document.getElementById('tabs');
+    const panelEl = document.getElementById('panel');
+    const searchEl = document.getElementById('search');
+
+    function escapeHtml(value) {
+      return String(value ?? '')
+        .replaceAll('&', '&amp;')
+        .replaceAll('<', '&lt;')
+        .replaceAll('>', '&gt;')
+        .replaceAll('"', '&quot;')
+        .replaceAll("'", '&#039;');
+    }
+
+    function matchGroup(group, q) {
+      if (!q) return true;
+      const text = [group.group, group.title, group.source, ...group.direction, ...group.implementation,
+        ...group.members.flatMap(m => [m.id, m.name, m.dept, m.topic, m.source, m.status, m.role])].join(' ').toLowerCase();
+      return text.includes(q.toLowerCase());
+    }
+
+    function renderTabs() {
+      const q = searchEl.value.trim();
+      const filtered = groups.filter(g => matchGroup(g, q));
+      tabsEl.innerHTML = filtered.map(g => `
+        <button class="tab ${g.group === activeGroup ? 'active' : ''}" onclick="setActive(${g.group})">
+          <span class="tab-title"><span>第 ${g.group} 組</span><span>${g.members.length} 人</span></span>
+          <small>${escapeHtml(g.title)}</small>
+        </button>
+      `).join('') || `<div class="empty">找不到符合條件的組別</div>`;
+      if (filtered.length && !filtered.some(g => g.group === activeGroup)) {
+        activeGroup = filtered[0].group;
+        renderPanel();
+        renderTabs();
+      }
+    }
+
+    function memberRows(members) {
+      return members.map((m, index) => `
+        <tr>
+          <td>${index + 1}</td>
+          <td><strong>${escapeHtml(m.name)}</strong> ${m.role ? `<span class="role">${escapeHtml(m.role)}</span>` : ''}</td>
+          <td>${escapeHtml(m.id)}</td>
+          <td>${escapeHtml(m.dept)}</td>
+          <td><span class="topic">${escapeHtml(m.topic)}</span></td>
+        </tr>
+      `).join('');
+    }
+
+    function renderPanel() {
+      const g = groups.find(item => item.group === activeGroup) || groups[0];
+      panelEl.innerHTML = `
+        <div class="group-head">
+          <div class="badge-row">
+            <span class="badge">組別 <strong>第 ${g.group} 組</strong></span>
+            <span class="badge">原自組 <strong>${escapeHtml(g.originalCount)} 人</strong></span>
+            <span class="badge">後補 <strong>${escapeHtml(g.addedCount)} 人</strong></span>
+            <span class="badge">最終 <strong>${g.members.length} 人</strong></span>
+          </div>
+          <h2>${escapeHtml(g.title)}</h2>
+          <p>期末專題重點，請把同學原本的個別作業題目，整合成一個期末可以展示的實務系統</p>
+        </div>
+        <div class="content-grid">
+          <section class="section">
+            <h3><span class="icon">◎</span>建議主題方向</h3>
+            <ul class="direction-list">
+              ${g.direction.map(item => `<li>${escapeHtml(item)}</li>`).join('')}
+            </ul>
+          </section>
+          <section class="section">
+            <h3><span class="icon">⚙</span>實作技術建議</h3>
+            <ul class="tech-list">
+              ${g.implementation.map(item => `<li>${escapeHtml(item)}</li>`).join('')}
+            </ul>
+          </section>
+          <section class="section full">
+            <h3><span class="icon">👥</span>組員名單</h3>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>#</th>
+                    <th>姓名</th>
+                    <th>學號</th>
+                    <th>系所</th>
+                    <th>原始作業主題</th>
+                  </tr>
+                </thead>
+                <tbody>${memberRows(g.members)}</tbody>
+              </table>
+            </div>
+          </section>
+        </div>
+      `;
+    }
+
+    function setActive(groupId) {
+      activeGroup = groupId;
+      renderTabs();
+      renderPanel();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    searchEl.addEventListener('input', renderTabs);
+    renderTabs();
+    renderPanel();
+  </script>
+</body>
+</html>
